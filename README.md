@@ -24,7 +24,7 @@ NoWait has separate portals for the manager, staff, and new and existing custome
 ### Customers
 - Registration with name, phone number, age and gender, and an automatic unique ID
 - Login with unique ID and phone number
-- Booking by department, date and session (09:00, 13:00, 17:00), with a fixed appointment time and token
+- Booking by department, date and session (09:00-12:00, 13:00-16:00, 17:00-20:00), with a fixed appointment time and token
 - Rescheduling and cancellation
 - Live position, token being served, estimated waiting time and a "your turn is near" message
 
