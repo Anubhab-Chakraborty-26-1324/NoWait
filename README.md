@@ -6,8 +6,6 @@ This project was developed for **SWE BuildX 2026** (Problem Statement 2: QueueLe
 
 **Live application:** https://nowait-21k4.onrender.com/
 
-> The app runs on a free plan and sleeps when idle, so the first visit may take about a minute.
-
 ## Problem Statement
 
 Traditional queue systems often result in:
