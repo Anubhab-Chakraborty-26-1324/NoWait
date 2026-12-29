@@ -1,74 +1,107 @@
 # NoWait
-An application designed to relieve customers from the hassle of waiting in long queues. This application can be used not only for hospitals but also in other fields which have the queue system. 
-This project has been developed as a part of **SWE BuildX 2026**
+
+NoWait helps customers avoid waiting in long queues. It can be used in hospitals and in any other place that has a queue system.
+
+This project was developed for **SWE BuildX 2026** (Problem Statement 2: QueueLess).
+
+**Live application:** https://nowait-21k4.onrender.com/
+
+> The app runs on a free plan and sleeps when idle, so the first visit may take about a minute.
 
 ## Problem Statement
-Traditional queue management systems often result in:
-- Long and unpredictable waiting times.
-- Difficulty tracking the current queue.
-- Manual token management.
-- Inefficient handling of emergency and walk-in customers.
 
-NoWait aims to address these problems through a digital appointment and queue management platform.
+Traditional queue systems often result in:
+
+- Long and unpredictable waiting times
+- Difficulty tracking the current queue
+- Manual token management
+- Inefficient handling of emergency and walk-in customers
 
 ## Our Solution
-NoWait has interfaces for manager, staff, existing and new customers.
-Manager logs in using password "M@n@ger" and can add departments and as he does so he keeps on generating staff ids for each department and also sets their passwords.
-He can remove or add new departments too.
-New customers can register using name, phone number, age, gender. As soon as they register, they get a unique id and they can proceed to book appointments.
-Existing customers can enter using unique id and phone number to book new appointments, track live position in queue, cancel/reschedule appointment.
-Staff for each department can login using respective password and check-in booked customers when they arrive, update queue, add walk-in customers and handle emergency customers. 
+
+NoWait has separate portals for the manager, staff, and new and existing customers.
 
 ## Key Features
 
-### New User Portal
-- New customer registration.
-- Automatic unique ID generation.
-- Online appointment booking.
-- Department selection.
-- Automatic digital token generation on day of appointment.
-- Live queue tracking.
-- Estimated waiting time.
+### Customers
+- Registration with name, phone number, age and gender, and an automatic unique ID
+- Login with unique ID and phone number
+- Booking by department, date and session (09:00, 13:00, 17:00), with a fixed appointment time and token
+- Rescheduling and cancellation
+- Live position, token being served, estimated waiting time and a "your turn is near" message
 
-### Staff Portal
-- Secure staff login.
-- On-the-spot customer registration.
-- Walk-in customer management.
-- Emergency user handling.
-- Customer absence management.
-- Queue updatation.
+### Staff
+- Login with staff ID and password
+- Check-in of booked customers and calling the next token
+- Walk-in and emergency registration
 
-### Smart Queue Management
-- Sequential token generation.
-- Separate token sequences for individual departments and categories of customers.
-- Automatic appointment acceptance.
-- Estimated service duration for each department.
-- Pre-booked customers receive priority over walk-in patients.
-- Emergency users receive immediate priority.
-- Late-arriving pre-booked customers are moved to the end of the pre-booked queue.
+### Manager
+- Adding and removing departments, each with its own counter
+- Setting the appointment length and staff password for each department
+
+### Queue Rules
+- Separate token series for each counter: booked (T), walk-in (W) and emergency (E)
+- Emergency customers are called next, ahead of everyone waiting
+- Pre-booked customers come before walk-ins
+- Customers more than 5 minutes late move behind the on-time pre-booked customers of their session
+- Bookings never checked in are marked as no-show after the session ends (when the staff queue is viewed)
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
-| Frontend | HTML, CSS |
-| Programming Language | JavaScript |
-| Database | PostgreSQL |
-| API Architecture | REST API |
-| Database Management | pgAdmin 4 |
-| Code Editor | Visual Studio Code |
-| Version Control | Git and GitHub |
-Node.js was also used.
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express |
+| Database | PostgreSQL (Neon online) |
+| API | REST |
+| Libraries | pg, express-session, connect-pg-simple, bcrypt |
+| Hosting | Render |
+| Tools | Visual Studio Code, pgAdmin 4, GitHub |
 
-## Project Link
--The link to the working web application is https://nowait-21k4.onrender.com/
+## Architecture
 
-## Steps to Run
-1. Enter the manager portal using password "M@n@ger".
-2. You can add, delete departments here and create passwords for staff portals of each department.
-3. Go to the new user portal, register and book appointment for a particular date and time. You may make multiple bookings for various users. 
-4. Login to the staff portal and login to a particular department to manage their queues.
-5. Existing users can book new appointments and also track current and past appointments.
+```mermaid
+flowchart LR
+    U[Browser: customer, staff and manager pages] -->|HTTPS requests| S[Express server on Render]
+    S -->|JSON responses| U
+    S <-->|SQL queries| D[(PostgreSQL on Neon)]
+```
 
+Live queue updates work by the browser asking the server for new data every 5 seconds.
 
+## Setup and Run Locally
 
+Requirements: Node.js (20.6 or later) and PostgreSQL.
+
+1. Download the repository and open its folder.
+2. Run `npm install`.
+3. Create a database named `queueless` and run `schema.sql` on it.
+4. Create a `.env` file:
+
+```
+PGHOST=localhost
+PGPORT=5432
+PGUSER=postgres
+PGPASSWORD="your_database_password"
+PGDATABASE=queueless
+SESSION_SECRET=a_long_random_text
+MANAGER_PASSWORD='your_manager_password'
+```
+
+5. Run `node --env-file=.env server.js`
+6. Open `http://localhost:3000`
+
+## How to Use
+
+1. In the manager portal, log in and add departments.
+2. Register as a new user and book an appointment.
+3. In the staff portal, log in with a department's staff ID, check in customers and call the next token.
+4. As an existing user, log in to track, reschedule or cancel appointments.
+
+## Limitations
+
+Customer login uses only the ID and phone number. A future version could add OTP verification.
+
+## AI Use Disclosure
+
+I am a first-year Electrical Engineering undergraduate. Before this project, I knew HTML, some CSS and basic JavaScript. I used Claude AI as a learning partner. It wrote most of the code and suggested the software. The application idea and workflow requirements were decided by me, and I set up, tested and deployed the project.
