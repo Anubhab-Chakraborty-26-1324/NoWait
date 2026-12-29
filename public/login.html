@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="nav.js" defer></script>
+<h1>Existing user</h1>
+<form data-url="/api/customers/login">
+  <p>Enter your unique id: </p>
+  <input name="code" placeholder="ID (U0001)" required>
+  <p>Enter phone number: </p>
+  <input name="phone" placeholder="Phone" required>
+  <button>Login</button>
+</form>
+<script src="form.js"></script>

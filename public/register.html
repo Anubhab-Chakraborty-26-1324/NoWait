@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="nav.js" defer></script>
+<h1>New user</h1>
+<form data-url="/api/customers/register">
+  <p>Enter name: </p>
+  <input name="name" placeholder="Name" maxlength="100" required>
+  <p>Enter phone number: </p>
+  <input name="phone" placeholder="Phone" pattern="[0-9]{10}" required>
+  <p>Enter age: </p>
+  <input name="age" type="number" min="0" max="120" placeholder="Age" required>
+  <p>Select gender: </p>
+  <select name="gender" required>
+    <option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option>
+  </select>
+  <button>Register</button>
+</form>
+<script src="form.js"></script>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manager</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="nav.js" defer></script>
+<h1>Manager portal</h1>
+
+<form id="login">
+  <input name="password" type="password" placeholder="Manager password" required>
+  <button>Login</button>
+</form>
+
+<div id="panel" hidden>
+  <button id="logout">Logout</button>
+  <form id="add">
+    <input name="name" placeholder="Department name" maxlength="100" required>
+    <input name="minutes" type="number" min="1" max="240" placeholder="Minutes per appointment" required>
+    <input name="password" type="password" minlength="8" placeholder="Staff password" required>
+    <button>Add department</button>
+  </form>
+  <ul id="list"></ul>
+</div>
+
+<script src="manager-page.js"></script>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="nav.js" defer></script>
+<h1>Staff portal</h1>
+<form id="login">
+  <input name="code" placeholder="Staff ID (S01)" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Login</button>
+</form>
+<div id="panel" hidden>
+  <button id="logout">Logout</button>
+  <button id="next">Call next</button>
+  <ul id="list"></ul>
+  <h2>Walk-in or emergency</h2>
+  <form id="add">
+    <p>Enter existing id: </p>
+    <input name="code" placeholder="Existing ID (optional)">
+    <p>Or new customer:</p>
+    <p>Enter name: </p>
+    <input name="name" placeholder="Name">
+    <p>Enter phone number: </p>
+    <input name="phone" placeholder="Phone">
+    <p>Enter age: </p>
+    <input name="age" type="number" min="0" max="120" placeholder="Age">
+    <p>Select Gender: </p>
+    <select name="gender"><option>Male</option><option>Female</option><option>Other</option></select>
+    <select name="kind"><option value="W">Walk-in</option><option value="E">Emergency</option></select>
+    <button>Add to queue</button>
+  </form>
+</div>
+<script src="staff-page.js"></script>

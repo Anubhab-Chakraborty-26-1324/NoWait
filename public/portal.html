@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My portal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="nav.js" defer></script>
+<h1 id="welcome">Loading...</h1>
+<button id="logout">Logout</button>
+<div id="live"></div>
+<form id="book">
+  <p>Select department</p>
+  <select name="counter" id="counter" required></select>
+  <p>Select date of appointment</p>
+  <input name="date" type="date" required>
+  <p>Select your preferred time-slot</p>
+  <select name="session">
+    <option>09:00-12:00</option><option>13:00-16:00</option><option>17:00-20:00</option>
+  </select>
+  <button>Book</button>
+</form>
+<ul id="list"></ul>
+<script src="portal.js"></script>
