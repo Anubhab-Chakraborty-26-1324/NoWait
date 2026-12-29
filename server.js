@@ -4,7 +4,7 @@ const PgStore = require('connect-pg-simple')(session);
 const pool = require('./db');
 
 const app = express();
-app.set('trust proxy', 1); // needed behind Render
+app.set('trust proxy', 1);
 app.use(express.json());
 app.use(express.static('public'));
 app.use(session({
