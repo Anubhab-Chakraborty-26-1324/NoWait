@@ -25,6 +25,19 @@ async function load() {
       load();
     };
     li.append(button);
+    const change = document.createElement('button');
+change.textContent = 'Change password';
+change.onclick = async () => {
+  const password = prompt(`New password for ${d.staff_code} (8+ characters)`);
+  if (!password) return;
+  try {
+    await api(`/departments/${d.counter_no}/password`, 'PUT', { password });
+    alert('Password changed');
+  } catch (err) {
+    alert(err.message);
+  }
+};
+li.append(change);
     return li;
   }));
 }
