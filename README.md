@@ -91,10 +91,11 @@ MANAGER_PASSWORD='your_manager_password'
 
 ## How to Use
 
-1. In the manager portal, log in and add departments.
-2. Register as a new user and book an appointment.
-3. In the staff portal, log in with a department's staff ID, check in customers and call the next token.
-4. As an existing user, log in to track, reschedule or cancel appointments.
+1. In the manager portal, log in using password "M@n@ger" and add departments. For now I have already added 10 departments.
+2. The staff password for department 1 is "generalm" and for all other departments, it is the name of the department in small.
+3. Register as a new user and book an appointment.
+4. In the staff portal, log in with a department's staff ID, check in customers and call the next token.
+5. As an existing user, log in to track, reschedule or cancel appointments.
 
 ## Limitations
 
